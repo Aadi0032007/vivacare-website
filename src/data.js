@@ -89,8 +89,10 @@ export const doctors = [
 // The two managers who run the clinic day to day: "the pillars of Vivacare". `family` is the id of
 // the doctor each is married to; `colour` follows that doctor's specialty. Add an optional `bio`
 // (one or two sentences) once each has approved one. Confirm names and spelling with them before launch.
+// Without a `photo`, the card shows the initials instead.
 export const managers = [
-  { id: 'bindu', name: 'Bindu Prasad Ridhima', initials: 'BP', family: 'niraj', colour: 'heart' },
+  { id: 'bindu', name: 'Bindu Prasad Ridhima', initials: 'BP', family: 'niraj', colour: 'heart',
+    photo: { src: '/images/team/bindu-prasad', widths: [480, 960], w: 960, h: 1200, position: '50% 30%' } },
   { id: 'gayatri', name: 'Gayatri Saini', initials: 'GS', family: 'nishant', colour: 'breath' }
 ];
 

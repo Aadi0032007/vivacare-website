@@ -279,7 +279,9 @@ function pillars() {
       </div>
       <div class="pillars-grid">${c.managers.map(m => `
         <article class="pillar pillar-${m.colour}">
-          <span class="pillar-badge" aria-hidden="true"><img class="pillar-watermark" src="/brand/vivacare-mark.svg" alt="" width="406" height="363" loading="lazy"><span class="pillar-mono">${m.initials}</span></span>
+          <div class="pillar-portrait">${m.photo
+            ? img({ ...m.photo, alt: t.photos.portrait(m.name) }, { sizes: '(min-width: 900px) 400px, 86vw', cls: 'pillar-img' })
+            : `<span class="pillar-monogram" aria-hidden="true"><img src="/brand/vivacare-mark.svg" alt="" width="406" height="363" loading="lazy"><span>${m.initials}</span></span>`}</div>
           <p class="pillar-role">${p.role}</p>
           <h3>${m.name}</h3>
           <p class="pillar-family">${p.family(doctorName(m.family))}</p>

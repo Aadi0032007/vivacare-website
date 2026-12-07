@@ -74,6 +74,8 @@ Brand files are in `public/brand/`. Photos are in `public/images/photos/` and do
 
 **To add a doctor's portrait,** add `public/images/doctors/<name>-600.webp` and `-1080.webp`. Then set the `photo` field for that doctor in `src/data.js`, copying Dr Niraj's entry as a model. Until a doctor has a photo, their card shows their initials.
 
+**To add a manager's portrait,** add `public/images/team/<name>-480.webp` and `-960.webp`, cropped to 4:5 (head to hands works best in the arch-shaped frame). Then set `photo` for her in `managers` in `src/data.js`, copying Bindu Prasad's entry as a model. Gayatri's card shows her initials until then.
+
 The stock photographs are placeholders from Pexels, Unsplash and Wikimedia Commons. They do not show the clinic, its doctors or its patients. Each one is credited in `credits` in `src/data.js` and shown under "Photo credits" in the footer. Remove a photo's credit when you replace it.
 
 The doctors' photographs come from the clinic's own Google listings. Confirm the clinic is happy to use them, or swap in proper portraits.

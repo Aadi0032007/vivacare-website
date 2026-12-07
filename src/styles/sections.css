@@ -295,19 +295,23 @@ html.motion .tagline-big .tw.is-lit.tw-skin { color: var(--skin-ink); }
 .pillars-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
 .pillar {
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
-  padding: 44px 28px 38px; border-radius: 32px; overflow: hidden;
+  padding: 16px 16px 34px; border-radius: 34px; overflow: hidden;
   background: #fff; box-shadow: 0 0 0 1px var(--line), 0 40px 70px -50px rgba(11, 29, 58, .42);
 }
 /* The capital of each pillar: gold, running into the colour of the family's specialty */
-.pillar::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--gold), var(--c)); }
-.pillar-badge {
-  position: relative; width: 120px; height: 120px; margin-bottom: 26px; overflow: hidden;
-  display: grid; place-items: center; border-radius: 50%;
-  background: radial-gradient(circle at 30% 24%, #fff 0%, var(--tint) 72%);
-  box-shadow: 0 0 0 6px #fff, 0 0 0 7.5px rgba(251, 198, 54, .75), 0 26px 40px -24px rgba(11, 29, 58, .5);
+.pillar::before { content: ''; position: absolute; inset: 0 0 auto; z-index: 1; height: 5px; background: linear-gradient(90deg, var(--gold), var(--c)); }
+/* An arch-topped portrait, like a doorway: a semicircle on top, soft corners below */
+.pillar-portrait {
+  position: relative; width: 100%; aspect-ratio: 4 / 5; margin-bottom: 26px; overflow: hidden;
+  border-radius: 50% 50% 22px 22px / 40% 40% 22px 22px;
+  background: radial-gradient(circle at 30% 22%, #fff 0%, var(--tint) 72%);
+  box-shadow: inset 0 0 0 1px rgba(11, 29, 58, .06);
 }
-.pillar-watermark { position: absolute; right: -26%; bottom: -16%; width: 110%; max-width: none; opacity: .14; }
-.pillar-mono { position: relative; font: italic 560 2.7rem/1 var(--font-display); letter-spacing: -.04em; color: var(--ink-c); }
+.pillar-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.pillar:hover .pillar-img { transform: scale(1.04); }
+.pillar-monogram { position: absolute; inset: 0; display: grid; place-items: center; }
+.pillar-monogram img { position: absolute; right: -26%; bottom: -10%; width: 112%; max-width: none; opacity: .15; }
+.pillar-monogram span { position: relative; font: italic 560 clamp(4rem, 7vw, 6.2rem)/1 var(--font-display); letter-spacing: -.05em; color: var(--ink-c); }
 .pillar-role { margin: 0 0 10px; font-size: .74rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9a5f06; }
 .pillar h3 { font-size: clamp(1.55rem, 2.3vw, 2rem); }
 .pillar-family { margin: 12px 0 0; padding: 7px 14px; border-radius: 999px; background: var(--tint); color: var(--ink-c); font-size: .9rem; font-weight: 700; }
@@ -317,6 +321,7 @@ html.motion .tagline-big .tw.is-lit.tw-skin { color: var(--skin-ink); }
   .pillars-arch { display: none; }
   .pillars-mark { top: 50%; translate: -50% -50%; width: 54px; }
   .pillars-grid { grid-template-columns: 1fr; gap: 22px; }
+  .pillar-portrait { max-width: 340px; }
 }
 
 /* ---------- Booking ---------- */
