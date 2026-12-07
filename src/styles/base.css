@@ -1,0 +1,303 @@
+/* Design tokens. Colours come straight from the logo: the blue figure, the green leaf,
+   the gold swoosh, and the four tagline colours (red hearts, blue breaths, green joints, purple skin).
+   "-ink" variants are darkened so text meets contrast guidelines on light backgrounds. */
+:root {
+  --ink: #0b1d3a;
+  --ink-2: #3a4865;
+  --ink-3: #5f6b84;
+  --line: rgba(11, 29, 58, .1);
+  --paper: #f6f8fc;
+  --cream: #fbf7ef;
+  --navy: #071631;
+  --navy-2: #0d2149;
+
+  --blue: #1450d2;
+  --blue-2: #2f74f0;
+  --leaf: #4cc61b;
+  --leaf-ink: #2a861b;
+  --gold: #fbc636;
+  --gold-soft: #ffd86b;
+
+  --heart: #e53a3a; --heart-ink: #c62a30; --heart-tint: #fdeeee;
+  --breath: #2f74f0; --breath-ink: #1b52cc; --breath-tint: #eaf1fe;
+  --joint: #44b82d; --joint-ink: #2a861b; --joint-tint: #ebf7e5;
+  --skin: #ac39be; --skin-ink: #962ca8; --skin-tint: #f7ecf9;
+
+  --wa: #25d366;
+  --wa-ink: #06371d;
+  --wa-text: #11834a;
+
+  /* Latin letters come from Fraunces / Plus Jakarta; Hindi falls through to the matching Noto Devanagari. */
+  --font-display: 'Fraunces Variable', 'Noto Serif Devanagari Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Noto Sans Devanagari Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --container: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
+  interpolate-size: allow-keywords;
+}
+
+.promise-heart, .doc-heart, .avatar-heart, .choice-heart, .profile-heart, .pp-heart, .pillar-heart { --c: var(--heart); --ink-c: var(--heart-ink); --tint: var(--heart-tint); }
+.promise-breath, .doc-breath, .avatar-breath, .choice-breath, .profile-breath, .pp-breath, .pillar-breath { --c: var(--breath); --ink-c: var(--breath-ink); --tint: var(--breath-tint); }
+.promise-joint, .doc-joint, .avatar-joint, .choice-joint, .profile-joint, .pp-joint, .pillar-joint { --c: var(--joint); --ink-c: var(--joint-ink); --tint: var(--joint-tint); }
+.promise-skin, .doc-skin, .avatar-skin, .choice-skin, .profile-skin, .pp-skin, .pillar-skin { --c: var(--skin); --ink-c: var(--skin-ink); --tint: var(--skin-tint); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 96px; }
+/* Fraunces swaps in "wonky" h, l, m and n at display sizes, so "Healthy" reads as "Healtfiy". WONK 0 keeps the plain letters. */
+/* Applied to every element because the font shorthand resets font-variation-settings. */
+*, ::before, ::after { font-variation-settings: "WONK" 0 !important; }
+html:not(.motion) { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+p { margin: 0 0 1em; }
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 540;
+  letter-spacing: -.02em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 480; }
+h2 em { color: var(--blue); }
+::selection { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--blue-2); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: min(100% - 2 * var(--gutter), var(--container)); margin-inline: auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--ink-3); }
+
+.skip-link { position: fixed; left: 16px; top: 16px; z-index: 200; padding: 12px 18px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; transform: translateY(-160%); transition: transform .3s var(--ease); }
+.skip-link:focus { transform: none; }
+
+/* Eyebrow labels */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .6em;
+  margin: 0 0 1.4rem;
+  font: 750 .76rem/1.2 var(--font-sans);
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--blue);
+}
+.eyebrow .icon { width: 1.35em; height: 1.35em; flex: none; }
+.eyebrow-light { color: rgba(255, 255, 255, .86); }
+.eyebrow-gold { color: var(--gold); }
+.eyebrow-wa { color: var(--wa-text); }
+
+/* Buttons */
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; gap: .6em;
+  padding: .95em 1.45em;
+  border: 0; border-radius: 999px;
+  font: 700 1rem/1 var(--font-sans);
+  letter-spacing: -.005em;
+  text-decoration: none; white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .3s, box-shadow .4s var(--ease), color .3s;
+}
+.btn .icon { width: 1.25em; height: 1.25em; flex: none; }
+.btn-wa { background: var(--wa); color: var(--wa-ink); box-shadow: 0 14px 34px -14px rgba(18, 160, 80, .75), inset 0 -2px 0 rgba(0, 0, 0, .08); }
+.btn-wa:hover { background: #3ae07a; box-shadow: 0 18px 40px -14px rgba(18, 160, 80, .85), inset 0 -2px 0 rgba(0, 0, 0, .08); }
+.btn-ink { background: var(--ink); color: #fff; box-shadow: 0 14px 34px -16px rgba(11, 29, 58, .7); }
+.btn-ink:hover { background: #17305c; }
+.btn-glass { background: rgba(255, 255, 255, .14); color: #fff; border: 1px solid rgba(255, 255, 255, .38); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.btn-glass:hover { background: rgba(255, 255, 255, .24); }
+.btn-sm { padding: .72em 1.1em; font-size: .9rem; }
+.btn-lg { padding: 1.12em 1.8em; font-size: 1.05rem; }
+.link-btn {
+  display: inline-flex; align-items: center; gap: .4em;
+  padding: .4em 0; border: 0; background: none; cursor: pointer;
+  font: 700 .92rem/1 var(--font-sans); color: var(--ink);
+}
+.link-btn .icon { width: 1.1em; height: 1.1em; transition: transform .4s var(--ease); }
+.link-btn:hover .icon { transform: translateX(4px); }
+.link-light { color: #fff; }
+
+/* Header */
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 60;
+  padding: 14px var(--gutter) 0;
+  pointer-events: none;
+  transition: transform .8s var(--ease), opacity .6s;
+}
+html.motion .site-header:not(.is-visible) { transform: translateY(-140%); opacity: 0; }
+.header-inner {
+  pointer-events: auto;
+  max-width: 1320px; height: 62px; margin: 0 auto;
+  display: flex; align-items: center; gap: 20px;
+  padding: 0 8px 0 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .76);
+  -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 12px 40px -18px rgba(11, 29, 58, .35);
+}
+.header-logo { flex: none; }
+.header-logo img { height: 30px; width: auto; }
+.header-book { flex: none; }
+.header-nav { display: flex; gap: 2px; margin-left: auto; }
+.header-nav a { padding: .55em .95em; border-radius: 999px; color: var(--ink-2); font-weight: 650; font-size: .92rem; text-decoration: none; transition: background-color .3s, color .3s; }
+.header-nav a:hover, .header-nav a.is-active { background: rgba(20, 80, 210, .08); color: var(--blue); }
+.menu-btn { display: none; flex: none; width: 46px; height: 46px; margin-left: auto; border: 0; border-radius: 50%; background: var(--ink); cursor: pointer; position: relative; }
+.menu-btn span { position: absolute; left: 14px; right: 14px; height: 2px; border-radius: 2px; background: #fff; transition: transform .5s var(--ease); }
+.menu-btn span:first-child { top: 19px; }
+.menu-btn span:last-child { top: 26px; }
+.menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+.header-progress { position: fixed; left: 0; top: 0; width: 100%; height: 3px; z-index: 70; pointer-events: none; }
+.header-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue-2), var(--leaf), var(--gold)); transform-origin: 0 50%; transform: scaleX(0); }
+
+.menu {
+  position: fixed; inset: 0; z-index: 55;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 120px var(--gutter) 40px;
+  background: var(--navy); color: #fff;
+}
+.menu[hidden] { display: none; }
+.menu-nav { display: flex; flex-direction: column; gap: 6px; }
+.menu-nav a { display: flex; align-items: baseline; gap: 16px; font: 500 clamp(2.2rem, 9vw, 3.4rem)/1.15 var(--font-display); text-decoration: none; }
+.menu-nav small { font: 700 .8rem var(--font-sans); color: var(--gold); }
+.menu-foot { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.menu-call { display: inline-flex; gap: 10px; align-items: center; color: rgba(255, 255, 255, .8); text-decoration: none; font-weight: 600; }
+.menu-call .icon { width: 20px; }
+
+/* Floating WhatsApp button */
+.fab-wa {
+  position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 45;
+  display: flex; align-items: center; gap: 8px;
+  padding: 13px 20px 13px 15px; border-radius: 999px;
+  background: var(--wa); color: var(--wa-ink);
+  font-weight: 800; text-decoration: none;
+  box-shadow: 0 18px 40px -12px rgba(18, 140, 74, .65);
+  transition: transform .8s var(--ease), opacity .5s;
+}
+.fab-wa .icon { width: 24px; height: 24px; }
+.fab-wa::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); animation: fab-pulse 2.6s infinite; }
+html.motion .fab-wa:not(.is-visible), .fab-wa.is-tucked { transform: translateY(170%); opacity: 0; pointer-events: none; }
+@keyframes fab-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .5); } 70%, 100% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); } }
+
+/* Custom cursor (fine pointers, motion allowed; the native caret remains for text fields).
+   cursor.js sets the ring's size, shape and position every frame; the CSS here only paints it.
+   --cc is the colour under the pointer: brand blue, or a specialty colour inside its section. */
+.cursor { display: none; --cc: var(--blue); }
+html.has-cursor .cursor { display: block; }
+html.has-cursor body, html.has-cursor a, html.has-cursor button, html.has-cursor label, html.has-cursor summary, html.has-cursor [data-tilt] { cursor: none; }
+.cursor-dot, .cursor-ring, .cursor-pulse { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; will-change: transform; transition: opacity .3s; }
+.cursor-dot, .cursor-pulse { width: 0; height: 0; }
+.cursor-dot::before { content: ''; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--cc); box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); transition: transform .45s var(--ease), opacity .3s, background-color .35s; }
+.cursor-ring { display: grid; place-items: center; }
+.cursor-ring::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  border: 1.5px solid color-mix(in srgb, var(--cc) 48%, transparent);
+  transition: background-color .4s, border-color .4s, box-shadow .4s, opacity .35s, transform .45s var(--ease);
+}
+.cursor-label { position: relative; font: 800 .74rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); opacity: 0; transform: scale(.6); transition: opacity .3s, transform .5s var(--ease); }
+
+/* Over something you can press: a tinted disc, or an outline wrapped around the button itself */
+.cursor[data-state="link"] .cursor-ring::before, .cursor[data-state="whatsapp"] .cursor-ring::before { background: color-mix(in srgb, var(--cc) 10%, transparent); border-color: color-mix(in srgb, var(--cc) 32%, transparent); }
+.cursor.is-wrapped .cursor-ring::before { background: color-mix(in srgb, var(--cc) 5%, transparent); border-color: color-mix(in srgb, var(--cc) 62%, transparent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--cc) 9%, transparent), 0 10px 34px -14px color-mix(in srgb, var(--cc) 70%, transparent); }
+.cursor.is-wrapped .cursor-dot::before { transform: scale(.55); }
+
+/* Dr Niraj's portrait: a gold "Meet" disc, the colour of the logo's path */
+.cursor[data-state="view"] .cursor-ring::before { background: var(--gold); border-color: var(--gold); box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .55); }
+.cursor[data-state="view"] .cursor-label { opacity: 1; transform: none; }
+.cursor[data-state="view"] .cursor-dot::before { opacity: 0; transform: scale(0); }
+
+/* The lens photograph: the ring becomes the lens itself */
+.cursor[data-state="lens"] .cursor-ring::before { border-color: rgba(255, 255, 255, .6); box-shadow: 0 0 0 1px rgba(127, 212, 255, .18), inset 0 0 60px rgba(127, 212, 255, .12); }
+.cursor[data-state="lens"] .cursor-dot::before { background: #fff; }
+.cursor[data-state="text"] .cursor-ring, .cursor[data-state="text"] .cursor-dot { opacity: 0; }
+
+.cursor.on-dark { --cc: #fff; }
+.cursor.on-dark[data-state=""] .cursor-ring::before { border-color: rgba(255, 255, 255, .6); }
+.cursor.on-dark .cursor-dot::before { box-shadow: none; }
+.cursor[data-state="whatsapp"] { --cc: var(--wa); }
+.cursor.is-hidden .cursor-dot, .cursor.is-hidden .cursor-ring { opacity: 0; }
+
+/* Press: the ring tightens and a double ripple, a heartbeat, spreads from the dot */
+.cursor.is-down .cursor-ring::before { transform: scale(.86); }
+.cursor.is-down .cursor-dot::before { transform: scale(1.5); }
+.cursor-pulse::before, .cursor-pulse::after { content: ''; position: absolute; left: -32px; top: -32px; width: 64px; height: 64px; border-radius: 50%; border: 1.5px solid var(--cc); opacity: 0; animation: cursor-pulse .9s cubic-bezier(.2, .7, .3, 1) forwards; }
+.cursor-pulse::after { left: -22px; top: -22px; width: 44px; height: 44px; animation-delay: .17s; }
+@keyframes cursor-pulse { 0% { opacity: .85; transform: scale(.15); } 45% { opacity: .5; } 100% { opacity: 0; transform: scale(1); } }
+
+/* Resting: after a pause the ring gives three slow heartbeats, then waits */
+.cursor.is-idle[data-state=""] .cursor-ring::before { animation: cursor-beat 1.7s ease-in-out .2s 3; }
+@keyframes cursor-beat { 0%, 46%, 100% { transform: scale(1); } 12% { transform: scale(1.22); } 22% { transform: scale(1.04); } 31% { transform: scale(1.13); } }
+
+/* Dialog */
+.dialog { width: min(940px, 94vw); max-height: 90vh; padding: 0; border: 0; background: transparent; overflow: visible; color: var(--ink); }
+.dialog::backdrop { background: rgba(7, 22, 49, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dialog-panel { position: relative; max-height: 90vh; overflow: auto; border-radius: 32px; background: #fff; overscroll-behavior: contain; }
+.dialog[open] .dialog-panel { animation: dialog-in .7s var(--ease); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(30px) scale(.97); } }
+.dialog-close { position: absolute; top: 14px; right: 14px; z-index: 3; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); box-shadow: 0 6px 20px -8px rgba(11, 29, 58, .4); cursor: pointer; }
+.dialog-close .icon { width: 20px; }
+.profile { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; }
+.profile-visual { position: relative; min-height: 440px; background: var(--tint); }
+.profile-visual > img, .profile-visual > .monogram { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.profile-body { padding: 48px 44px 44px; }
+.profile-body h2 { font-size: clamp(2rem, 3.4vw, 2.6rem); }
+.profile-body .eyebrow { color: var(--ink-c); }
+.profile-role { margin: 8px 0 18px; color: var(--ink-c); font-weight: 700; }
+.profile-body h3 { margin: 26px 0 10px; font: 750 .74rem/1 var(--font-sans); letter-spacing: .15em; text-transform: uppercase; color: var(--ink-3); }
+.profile-list { margin: 0; padding-left: 1.1em; color: var(--ink-2); }
+.profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.profile-tags li { padding: 7px 13px; border-radius: 999px; background: var(--tint); color: var(--ink-c); font-weight: 650; font-size: .86rem; }
+.profile-reg { margin: 24px 0; font-size: .86rem; color: var(--ink-3); }
+.dialog-text { padding: 52px 48px 44px; }
+.dialog-text h2 { font-size: clamp(2rem, 3.4vw, 2.6rem); margin-bottom: 18px; }
+.dialog-text p { color: var(--ink-2); max-width: 62ch; }
+.credit-list { margin: 18px 0 0; padding: 0; list-style: none; }
+.credit-list li { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+.credit-list span { color: var(--ink-3); text-align: right; }
+.credit-list a { color: var(--blue); }
+
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 130; max-width: min(92vw, 460px); padding: 14px 20px; border-radius: 16px; background: var(--ink); color: #fff; font-weight: 600; box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .5); transform: translate(-50%, calc(100% + 60px)); visibility: hidden; transition: transform .6s var(--ease), visibility 0s .6s; }
+.toast.is-visible { transform: translate(-50%, 0); visibility: visible; transition: transform .6s var(--ease); }
+
+@media (max-width: 1080px) {
+  .header-nav { display: none; }
+  .menu-btn { display: block; }
+  .header-book { margin-left: auto; }
+  .header-book + .menu-btn { margin-left: 0; }
+}
+@media (max-width: 720px) {
+  .header-book .hb-extra { display: none; }
+}
+@media (max-width: 560px) {
+  /* Phones: logo, a compact Book button, then the menu */
+  .header-inner { gap: 10px; padding-left: 18px; }
+  .header-logo img { height: 26px; }
+  .header-book { padding: .66em 1em; font-size: .88rem; gap: .45em; }
+  .header-book .hb-extra { display: none; }
+  .menu-btn { width: 44px; height: 44px; }
+  .menu-btn span { left: 13px; right: 13px; }
+  .menu-btn span:first-child { top: 18px; }
+  .menu-btn span:last-child { top: 25px; }
+  .profile { grid-template-columns: 1fr; }
+  .profile-visual { min-height: 320px; }
+  .profile-body, .dialog-text { padding: 32px 24px 28px; }
+  .credit-list li { flex-direction: column; gap: 2px; }
+  .credit-list span { text-align: left; }
+}
+@media (max-width: 370px) {
+  .header-logo img { height: 22px; }
+  .header-inner { padding-left: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

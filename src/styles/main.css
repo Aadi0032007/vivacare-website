@@ -1,0 +1,10 @@
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+/* Devanagari for the Hindi page. unicode-range means browsers fetch these only for Hindi text. */
+@import '@fontsource-variable/noto-serif-devanagari/wght.css';
+@import '@fontsource-variable/noto-sans-devanagari/wght.css';
+@import 'lenis/dist/lenis.css';
+@import './base.css';
+@import './sections.css';
+@import './lang.css';

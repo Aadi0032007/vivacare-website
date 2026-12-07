@@ -1,0 +1,111 @@
+/* ---------- Language: the switch, the first-visit choice, and Hindi typography ---------- */
+
+/* The switch: a small pill with the other language's own letter (अ or A) */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  height: 42px; padding: 0 15px 0 6px; border-radius: 999px;
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+  font: 700 .9rem/1 var(--font-sans);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  transition: box-shadow .3s, background-color .3s, color .3s;
+}
+.lang-switch:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--blue) 55%, transparent); background: rgba(20, 80, 210, .05); color: var(--blue); }
+.ls-glyph {
+  width: 30px; height: 30px; display: grid; place-items: center; flex: none;
+  border-radius: 50%; background: linear-gradient(140deg, #eaf1fe, #fdf3d9);
+  color: var(--blue); font: 600 1rem/1 var(--font-display);
+}
+[lang="hi-IN"] > .ls-glyph { padding-bottom: 2px; font-size: 1.12rem; }
+.header-lang { margin-left: 2px; }
+
+/* In the menu, next to the phone number */
+.menu-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.menu-lang { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); }
+.menu-lang:hover { color: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.menu-lang .ls-glyph { background: rgba(255, 255, 255, .12); color: var(--gold); }
+
+/* In the footer, with the other small links */
+.footer-links { align-items: center; flex-wrap: wrap; }
+.footer-lang { height: 34px; padding-right: 13px; color: #fff; font-size: .84rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .26); }
+.footer-lang:hover { color: #fff; background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55); }
+.footer-lang .ls-glyph { width: 24px; height: 24px; font-size: .85rem; background: rgba(255, 255, 255, .12); color: var(--gold); }
+
+@media (max-width: 1080px) {
+  .header-lang { margin-left: auto; }
+  .header-lang + .header-book { margin-left: 0; }
+}
+@media (max-width: 560px) {
+  /* Phones keep the header to the logo, Book and the menu; the switch lives in the menu */
+  .header-lang { display: none; }
+  .header-lang + .header-book { margin-left: auto; }
+}
+
+/* The first-visit question, on the opening screen above the scroll cue */
+.lang-choice { display: none; }
+html.lang-ask .lang-choice {
+  display: block; position: absolute; left: 50%; z-index: 3;
+  bottom: calc(max(28px, 4.2vh) + 104px); translate: -50% 0;
+  transition: opacity .55s, scale .55s var(--ease);
+}
+html.lang-chosen .lang-choice { opacity: 0 !important; scale: .94; pointer-events: none; }
+.lc-card {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 14px; border-radius: 28px;
+  background: rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 0 2px rgba(11, 29, 58, .05), 0 28px 60px -32px rgba(11, 29, 58, .45);
+}
+.lc-label { display: flex; align-items: center; gap: 10px; margin: 0; padding: 2px 6px 0; white-space: nowrap; font: 700 .8rem/1.3 var(--font-sans); color: var(--ink-2); }
+.lc-label [lang="en"] { letter-spacing: .02em; }
+.lc-dot { width: 5px; height: 5px; flex: none; border-radius: 50%; background: var(--gold); }
+.lc-options { display: flex; gap: 8px; }
+.lc-option {
+  display: inline-flex; align-items: center; gap: 10px; min-width: 138px;
+  padding: 8px 20px 8px 8px; border-radius: 999px;
+  background: #fff; color: var(--ink); text-decoration: none;
+  font: 750 1.02rem/1 var(--font-sans);
+  box-shadow: 0 0 0 1.5px var(--line), 0 10px 22px -18px rgba(11, 29, 58, .5);
+  transition: box-shadow .35s, transform .45s var(--ease), color .3s;
+}
+.lc-option:hover, .lc-option:focus-visible { color: var(--blue); transform: translateY(-2px); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--blue) 70%, transparent), 0 16px 30px -16px rgba(20, 80, 210, .55); }
+.lc-glyph {
+  width: 36px; height: 36px; display: grid; place-items: center; flex: none;
+  border-radius: 50%; background: linear-gradient(140deg, #eaf1fe, #fdf3d9);
+  color: var(--blue); font: 600 1.15rem/1 var(--font-display);
+}
+.lc-option[lang="hi-IN"] .lc-glyph { padding-bottom: 3px; font-size: 1.3rem; }
+@media (max-width: 560px) {
+  html.lang-ask .lang-choice { bottom: calc(max(28px, 4.2vh) + 92px); }
+  .lc-card { padding: 12px; border-radius: 24px; }
+  .lc-label { flex-direction: column; gap: 2px; font-size: .76rem; text-align: center; }
+  .lc-dot { display: none; }
+  .lc-option { min-width: 124px; font-size: .98rem; }
+}
+@media (max-height: 640px) {
+  html.lang-ask .lang-choice { bottom: calc(max(20px, 3vh) + 84px); }
+  .lc-label { display: none; }
+}
+
+/* ---------- Hindi (Devanagari) typography ----------
+   - Letter-spacing pulls apart the headline bar (shirorekha) that joins Devanagari letters: none at all.
+   - Noto Devanagari has no italic, and slanted Devanagari is not a convention: emphasis stays upright
+     and keeps its colour, while Latin words (Viva, WhatsApp) still use Fraunces italic.
+   - Vowel signs sit above and below the letters, so lines need more room than Latin display type. */
+*:lang(hi) { letter-spacing: 0 !important; font-synthesis: none; }
+html:lang(hi) body { line-height: 1.75; }
+html:lang(hi) :is(h1, h2, h3, h4) { line-height: 1.3; font-weight: 560; }
+html:lang(hi) :is(h1, h2, h3) em { font-weight: 520; }
+html:lang(hi) .split-line { padding: .14em 0 .16em; margin: -.14em 0 -.16em; }
+html:lang(hi) .eyebrow { text-transform: none; font-size: .9rem; }
+html:lang(hi) .hero-title { max-width: 17ch; font-size: clamp(2.4rem, 5.8vw, 5.6rem); line-height: 1.22; }
+html:lang(hi) .tagline-big { max-width: 17ch; font-size: clamp(2.3rem, 5.8vw, 5.6rem); line-height: 1.25; }
+html:lang(hi) .promise-word { font-size: clamp(2.3rem, 4.6vw, 4.6rem); line-height: 1.22; }
+html:lang(hi) .closing-copy h2 { font-size: clamp(2.3rem, 5.6vw, 5.4rem); line-height: 1.22; }
+html:lang(hi) .intro-tagline { font-size: clamp(1.1rem, 2.2vw, 1.85rem); font-weight: 650; line-height: 1.5; }
+html:lang(hi) .manifesto-text { line-height: 1.42; }
+html:lang(hi) .intro-cue, html:lang(hi) .doctor-lead { text-transform: none; }
+html:lang(hi) .intro-cue { font-size: .86rem; }
+html:lang(hi) .journey-mark { line-height: 1.3; }
+@media (max-width: 640px) {
+  html:lang(hi) .intro-tagline { font-size: 1.04rem; }
+}
